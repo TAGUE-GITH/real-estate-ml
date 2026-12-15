@@ -329,3 +329,73 @@ La matrice de corrélation permet d'identifier les variables les plus liées au 
 ## Benchmark MAE
 
 ![Benchmark MAE](reports/figures/benchmark_mae.png)
+
+## Relation entre la surface et le prix
+
+Le nuage de points met en évidence la relation entre la surface réelle bâtie et la valeur foncière.
+
+La droite de régression montre une tendance générale à l’augmentation du prix lorsque la surface augmente.
+
+Toutefois, la dispersion importante des points indique que d’autres variables influencent fortement le prix immobilier, notamment la localisation et le type de bien.
+
+![Régression Surface Prix](reports/figures/regression_surface_prix.png)
+
+Analyse :
+
+Le nuage de points montre que la relation entre la surface habitable et le prix n'est pas purement linéaire.
+
+La présence de valeurs extrêmes influence fortement la droite de régression.
+
+Cette observation explique en partie les faibles performances de la régression linéaire et justifie l'utilisation de modèles plus complexes tels que Decision Tree et Random Forest.
+
+# Analyse logarithmique des prix
+
+## Pourquoi utiliser log(prix) ?
+
+Les prix immobiliers présentent souvent une forte dispersion.
+
+Par exemple :
+
+- Appartement à 80 000 €
+- Appartement à 250 000 €
+- Appartement à 1 500 000 €
+
+La présence de biens très chers rend les graphiques difficiles à interpréter.
+
+Pour réduire l'influence de ces valeurs extrêmes, une transformation logarithmique a été appliquée :
+
+```python
+log_prix = np.log1p(valeur_fonciere)
+```
+
+---
+
+## Distribution de log(prix)
+
+![Distribution du log(prix)](reports/figures/log_prix_distribution.png)
+
+### Interprétation
+
+La distribution des prix transformés est plus équilibrée et plus facilement exploitable que la distribution des prix bruts.
+
+Cette transformation permet de mieux observer la répartition générale des appartements et réduit l'effet des valeurs extrêmes.
+
+---
+
+## Relation entre la surface et le log(prix)
+
+![Surface vs log(prix)](reports/figures/surface_vs_log_prix.png)
+
+### Interprétation
+
+Le nuage de points met en évidence la relation entre la surface habitable des appartements et leur prix transformé.
+
+La droite de régression montre une tendance générale à l'augmentation du prix lorsque la surface augmente.
+
+Toutefois, la dispersion des points indique que d'autres variables influencent également la valeur d'un appartement, notamment :
+
+- le code postal ;
+- la localisation géographique ;
+- l'environnement du bien.
+
+Cette observation explique pourquoi les modèles basés sur les arbres de décision obtiennent de meilleures performances que la régression linéaire.
