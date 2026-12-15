@@ -1,21 +1,40 @@
+import os
 import pandas as pd
 
-# Chargement
+# =====================================
+# Chargement du dataset DVF
+# =====================================
+
 df = pd.read_csv(
     "data/raw/dvf.csv",
     low_memory=False
 )
 
-# Conserver uniquement les ventes
-df = df[df["nature_mutation"] == "Vente"]
+print("Dataset initial :", df.shape)
 
-# Conserver Maison et Appartement
-df = df[df["type_local"].isin([
-    "Maison",
-    "Appartement"
-])]
+# =====================================
+# Garder uniquement les ventes
+# =====================================
 
+df = df[
+    df["nature_mutation"] == "Vente"
+]
+
+# =====================================
+# Garder uniquement
+# Maison et Appartement
+# =====================================
+
+df = df[
+    df["type_local"].isin(
+        ["Maison", "Appartement"]
+    )
+]
+
+# =====================================
 # Colonnes utiles
+# =====================================
+
 columns_to_keep = [
     "valeur_fonciere",
     "type_local",
@@ -29,7 +48,12 @@ columns_to_keep = [
 
 df = df[columns_to_keep]
 
+print("Après filtrage :", df.shape)
+
+# =====================================
 # Conversion des colonnes numériques
+# =====================================
+
 numeric_columns = [
     "valeur_fonciere",
     "surface_reelle_bati",
@@ -40,21 +64,59 @@ numeric_columns = [
 ]
 
 for col in numeric_columns:
-    df[col] = pd.to_numeric(df[col], errors="coerce")
+    df[col] = pd.to_numeric(
+        df[col],
+        errors="coerce"
+    )
 
-# Vérification des types
-print(df.info())
+print("\n===== INFO =====")
+df.info()
 
-# Suppression des lignes avec valeurs manquantes
+# =====================================
+# Suppression des valeurs manquantes
+# =====================================
+
 df = df.dropna()
 
-print("Après suppression des valeurs manquantes :")
+print("\nAprès suppression des valeurs manquantes :")
 print(df.shape)
 
-# Sauvegarde du dataset propre
+# =====================================
+# Suppression des outliers
+# =====================================
+
+df = df[
+    (df["valeur_fonciere"] > 10000)
+    &
+    (df["valeur_fonciere"] < 2000000)
+]
+
+df = df[
+    (df["surface_reelle_bati"] > 10)
+    &
+    (df["surface_reelle_bati"] < 500)
+]
+
+print("\nAprès suppression des outliers :")
+print(df.shape)
+
+# =====================================
+# Création automatique du dossier
+# =====================================
+
+os.makedirs(
+    "data/processed",
+    exist_ok=True
+)
+
+# =====================================
+# Sauvegarde
+# =====================================
+
 df.to_csv(
     "data/processed/cleaned_data.csv",
     index=False
 )
 
-print("Dataset sauvegardé")
+print("\nDataset sauvegardé")
+print("Fichier : data/processed/cleaned_data.csv")
