@@ -65,36 +65,126 @@ Dataset final :
 
 ---
 
-## 4. Modelling
+# 4. Modelling
 
-### Régression Linéaire V1
+## Régression Linéaire V1
+
+Résultats :
 
 - MAE : 871 071 €
 - RMSE : 2 935 026 €
 - R² : 0.1571
 
-### Régression Linéaire V2
+### Interprétation
+
+Ce premier modèle utilise uniquement les variables numériques.
+
+Le MAE de 871 071 € indique que le modèle se trompe en moyenne de plus de 870 000 € sur l'estimation d'un bien immobilier.
+
+Le coefficient R² de 0.1571 signifie que le modèle n'explique qu'environ 15,71 % de la variation des prix immobiliers.
+
+Les performances sont insuffisantes pour une utilisation réaliste.
+
+---
+
+## Régression Linéaire V2
+
+Résultats :
 
 - MAE : 861 450 €
 - RMSE : 2 563 481 €
 - R² : 0.3570
 
-### Random Forest
+### Interprétation
+
+Cette seconde version intègre les variables :
+
+- type_local
+- code_postal
+
+Les résultats sont meilleurs.
+
+Le R² passe de 0.1571 à 0.3570.
+
+Cette amélioration montre que le type du bien et sa localisation ont une influence importante sur le prix immobilier.
+
+Cependant, les performances restent limitées.
+
+---
+
+## Random Forest
+
+Résultats :
 
 - MAE : 31 201 €
 - RMSE : 325 107 €
 - R² : 0.9897
 
+### Interprétation
+
+Le Random Forest produit des résultats très supérieurs à ceux de la régression linéaire.
+
+Le MAE de 31 201 € signifie que le modèle se trompe en moyenne d'environ 31 201 €.
+
+Le coefficient R² de 0.9897 indique que le modèle explique près de 99 % de la variation des prix immobiliers.
+
+Ce résultat montre que la relation entre les caractéristiques d'un bien immobilier et son prix est fortement non linéaire.
+
+Le modèle Random Forest est donc retenu comme modèle final du projet.
+
 ---
 
-## 5. Evaluation
+# 5. Signification des métriques
 
-Le modèle Random Forest présente les meilleures performances.
+## MAE (Mean Absolute Error)
 
-Résultats :
+Le MAE représente l'erreur moyenne absolue entre le prix réel et le prix prédit.
 
-- MAE faible
-- RMSE faible
-- R² proche de 1
+Exemple :
 
-Le modèle retenu pour le projet est donc le Random Forest.
+Prix réel :
+
+300 000 €
+
+Prix prédit :
+
+330 000 €
+
+Erreur :
+
+30 000 €
+
+Plus le MAE est faible, plus le modèle est précis.
+
+---
+
+## RMSE (Root Mean Squared Error)
+
+Le RMSE mesure également l'erreur de prédiction mais pénalise davantage les grosses erreurs.
+
+Cette métrique est utile pour détecter les situations où le modèle commet parfois des erreurs très importantes.
+
+Plus le RMSE est faible, meilleur est le modèle.
+
+---
+
+## R² (Coefficient de détermination)
+
+Le coefficient R² mesure la qualité globale du modèle.
+
+Valeurs possibles :
+
+- 0 : très mauvais modèle
+- 1 : modèle parfait
+
+Interprétation :
+
+- R² = 0.15 → modèle faible
+- R² = 0.35 → modèle moyen
+- R² = 0.99 → excellent modèle
+
+Dans notre projet :
+
+R² = 0.9897
+
+Le modèle explique donc environ 98,97 % de la variation observée des prix immobiliers.
