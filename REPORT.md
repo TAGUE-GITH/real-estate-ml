@@ -188,3 +188,144 @@ Dans notre projet :
 R² = 0.9897
 
 Le modèle explique donc environ 98,97 % de la variation observée des prix immobiliers.
+
+## Benchmark des modèles
+
+Trois modèles ont été comparés :
+
+- Régression Linéaire
+- Decision Tree
+- Random Forest
+
+Les résultats montrent que la Régression Linéaire obtient des performances nettement inférieures aux méthodes basées sur les arbres.
+
+Le meilleur score est obtenu par le Decision Tree :
+
+- MAE : 16 861 €
+- RMSE : 305 534 €
+- R² : 0.9909
+
+Le Random Forest présente également d'excellentes performances :
+
+- MAE : 31 201 €
+- RMSE : 325 107 €
+- R² : 0.9897
+
+Les graphiques de benchmark permettent de visualiser clairement cette différence de performance.
+
+## Taux de performance des modèles
+
+Le coefficient R² a été converti en pourcentage afin de faciliter l'interprétation.
+
+| Modèle | Pourcentage de performance |
+|----------|----------|
+| Linear Regression | 35.70 % |
+| Decision Tree | 99.09 % |
+| Random Forest | 98.97 % |
+
+Le Decision Tree et le Random Forest expliquent presque 99 % de la variation des prix immobiliers alors que la régression linéaire n'explique qu'environ 36 % de cette variation.
+
+# 1.1 Solution proposée
+
+## Problème
+
+L'estimation du prix d'un bien immobilier est complexe car elle dépend de plusieurs facteurs :
+
+- surface habitable ;
+- nombre de pièces ;
+- surface du terrain ;
+- localisation géographique ;
+- type de bien.
+
+Une estimation manuelle peut être imprécise et nécessite souvent l'intervention d'experts.
+
+## Solution
+
+La solution proposée consiste à développer un système de prédiction du prix immobilier basé sur les données DVF (Demandes de Valeurs Foncières).
+
+Le système suit les étapes suivantes :
+
+```text
+DVF
+ ↓
+Prétraitement
+ ↓
+Nettoyage des données
+ ↓
+Analyse exploratoire (EDA)
+ ↓
+Entraînement des modèles
+ ↓
+Benchmark
+ ↓
+Sélection du meilleur modèle
+ ↓
+Prédiction du prix immobilier
+```
+
+## Modèles étudiés
+
+Trois modèles ont été comparés :
+
+- Régression Linéaire
+- Decision Tree Regressor
+- Random Forest Regressor
+
+## Modèle retenu
+
+À l'issue du benchmark, le modèle retenu est :
+
+```text
+Decision Tree Regressor
+```
+
+Résultats obtenus :
+
+- MAE : 16 861 €
+- RMSE : 305 535 €
+- R² : 99.09 %
+
+## Apport de la solution
+
+Cette solution permet :
+
+- d'estimer automatiquement le prix d'un bien immobilier ;
+- d'exploiter les données DVF des cinq dernières années ;
+- d'obtenir une précision élevée ;
+- d'aider à la prise de décision dans le domaine immobilier.
+
+## Conclusion
+
+La solution développée répond à l'objectif du projet en proposant un moteur de prédiction capable d'estimer le prix d'un bien immobilier avec un très haut niveau de précision.
+
+![Nom du graphique](reports/figures/correlation_matrix.png)
+
+## Matrice de corrélation
+
+La matrice de corrélation permet d'identifier les variables les plus liées au prix immobilier.
+
+![Matrice de corrélation](reports/figures/correlation_matrix.png)
+
+## Distribution des prix
+
+![Distribution des prix](reports/figures/prix_distribution.png)
+
+## Distribution des surfaces
+
+![Distribution des surfaces](reports/figures/surface_distribution.png)
+
+## Transactions par année
+
+![Transactions par année](reports/figures/transactions_par_annee.png)
+
+## Prix moyen par année
+
+![Prix moyen par année](reports/figures/prix_moyen_par_annee.png)
+
+## Benchmark des modèles
+
+![Benchmark R2](reports/figures/benchmark_r2.png)
+
+## Benchmark MAE
+
+![Benchmark MAE](reports/figures/benchmark_mae.png)
