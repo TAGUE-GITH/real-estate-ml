@@ -5,6 +5,14 @@ df = pd.read_csv(
     low_memory=False
 )
 
-print(df.head())
+print("===== SHAPE =====")
 print(df.shape)
-print(df.info())
+
+print("\n===== INFO =====")
+df.info()
+
+print("\n===== COLONNES =====")
+print(df.columns)
+
+print("\n===== DESCRIPTION =====")
+print(df.describe())
