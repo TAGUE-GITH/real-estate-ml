@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# Environnement virtuel
+venv/
+.venv/
+
+# Données
+data/raw/*.csv
+data/processed/*.csv
+data/incoming/*.csv
+
+# Modèles
+models/*.pkl
