@@ -1,37 +1,28 @@
-# Estimation Immobilière des Appartements à Limoges
-
-## 1. Contexte du projet
-
-### Problématique
-
-L'estimation du prix d'un appartement est un problème complexe car la valeur d'un bien dépend de nombreux facteurs :
-
-- surface habitable ;
-- nombre de pièces ;
-- emplacement ;
-- environnement géographique ;
-- caractéristiques du logement.
-
-L'objectif est de construire un système capable d'estimer automatiquement le prix d'un appartement à partir des données DVF.
+# Projet Machine Learning
+# Estimation des prix des appartements à Limoges
 
 ---
 
-## 2. Objectif
+# 1. Contexte
 
-Développer un modèle de Machine Learning permettant de prédire le prix d'un appartement situé à Limoges.
+## Présentation
 
-Entrées :
+L'objectif de ce projet est de développer un système de prédiction capable d'estimer le prix des appartements situés à Limoges à partir des données DVF (Demandes de Valeurs Foncières).
 
-- surface réelle bâtie ;
+Le projet suit une démarche de type CRISP-DM et intègre également les notions de qualité des données, biais et nettoyage étudiées dans le module PDD.
+
+---
+
+# 2. Objectif métier
+
+Le marché immobilier dépend de nombreux paramètres :
+
+- surface habitable ;
 - nombre de pièces ;
-- surface du terrain ;
-- longitude ;
-- latitude ;
-- code postal.
+- localisation ;
+- caractéristiques du logement.
 
-Sortie :
-
-- prix estimé.
+Nous souhaitons construire un modèle capable d'estimer automatiquement le prix d'un appartement à partir de ces informations.
 
 ---
 
@@ -43,57 +34,29 @@ Données DVF (Demandes de Valeurs Foncières).
 
 Périmètre retenu :
 
-- Commune de Limoges
-- Appartements uniquement
+- Commune de Limoges ;
+- Appartements uniquement.
 
 ---
 
-## Taille du dataset brut
+## Jeu de données brut
 
 Dataset initial :
 
-- 536 545 lignes
-- 41 colonnes
+- 536 545 lignes ;
+- 41 colonnes.
 
 ---
 
 # 4. Préparation des données
 
-## Étapes réalisées
+Les opérations suivantes ont été réalisées :
 
-### 1. Filtrage géographique
-
-Conservation uniquement :
-
-- Commune = Limoges
-
----
-
-### 2. Filtrage du type de bien
-
-Conservation uniquement :
-
-- Appartement
-
----
-
-### 3. Gestion des valeurs manquantes
-
-Suppression des lignes contenant :
-
-- prix manquant ;
-- surface manquante ;
-- coordonnées manquantes.
-
----
-
-### 4. Gestion des valeurs aberrantes
-
-Suppression des :
-
-- prix trop faibles ;
-- prix anormalement élevés ;
-- surfaces incohérentes.
+- filtrage sur la commune de Limoges ;
+- conservation des appartements uniquement ;
+- conversion des types ;
+- suppression des valeurs manquantes ;
+- suppression des valeurs aberrantes.
 
 ---
 
@@ -104,7 +67,7 @@ Suppression des :
 | Dataset brut | 536 545 |
 | Limoges + Appartement | 32 733 |
 | Après suppression des valeurs manquantes | 9 828 |
-| Après suppression des valeurs aberrantes | 8 271 |
+| Après suppression des outliers | 8 271 |
 
 Dataset final :
 
@@ -112,42 +75,32 @@ Dataset final :
 
 ---
 
-# 5. Audit qualité des données
+# 5. Audit qualité
 
 ## Résultats
 
 | Indicateur | Valeur |
-|------------|---------|
+|-----------|---------|
 | Nombre de lignes | 8 271 |
 | Nombre de colonnes | 8 |
+| Taux de complétude | 100 % |
 | Valeurs manquantes | 0 % |
-| Complétude | 100 % |
 | Doublons détectés | 6 269 |
-
----
 
 ## Interprétation
 
+Les colonnes utilisées pour le Machine Learning ne contiennent plus de valeurs manquantes.
+
 Le dataset final présente une complétude de 100 %.
 
-Aucune valeur manquante n'est présente dans les colonnes exploitées par les modèles.
-
 ---
 
-# 6. Analyse Exploratoire (EDA)
-
-## Population étudiée
-
-Nombre d'appartements :
-
-- 8 271
-
----
+# 6. Analyse exploratoire des données (EDA)
 
 ## Statistiques descriptives
 
 | Indicateur | Valeur |
-|------------|---------|
+|-----------|---------|
 | Prix moyen | 380 002 € |
 | Prix médian | 309 000 € |
 | Prix minimum | 20 000 € |
@@ -157,19 +110,53 @@ Nombre d'appartements :
 
 ---
 
-## Interprétation
+## Distribution des prix
 
-Le prix moyen est supérieur au prix médian.
+![Distribution des prix](reports/figures/prix_limoges.png)
 
-Cela indique que certains biens très coûteux tirent la moyenne vers le haut.
+### Interprétation
 
-La surface moyenne observée est relativement modeste, ce qui suggère une forte présence de petits appartements.
+La distribution montre une forte dispersion des prix immobiliers.
+
+On observe quelques biens de très grande valeur qui influencent la moyenne générale.
 
 ---
 
-# 7. Prix au mètre carré
+## Distribution des surfaces
 
-## Résultats
+![Distribution des surfaces](reports/figures/surface_limoges.png)
+
+### Interprétation
+
+La majorité des appartements possède une surface relativement faible, ce qui explique la moyenne proche de 43 m².
+
+---
+
+## Distribution logarithmique des prix
+
+![Distribution logarithmique](reports/figures/log_prix_distribution.png)
+
+### Interprétation
+
+Une transformation logarithmique a été appliquée afin de réduire l'influence des valeurs extrêmes et de faciliter l'interprétation des distributions.
+
+---
+
+# 7. Analyse temporelle
+
+## Nombre de transactions par année
+
+![Transactions](reports/figures/transactions_par_annee.png)
+
+---
+
+## Prix moyen par année
+
+![Prix par année](reports/figures/prix_moyen_par_annee.png)
+
+---
+
+## Prix moyen au m²
 
 | Année | Transactions | Prix moyen | Prix moyen/m² |
 |---------|---------:|---------:|---------:|
@@ -182,21 +169,93 @@ La surface moyenne observée est relativement modeste, ce qui suggère une forte
 
 ---
 
-## Interprétation
+# 8. Analyse géographique
 
-Des variations importantes sont observées entre les années.
+## Prix moyen par code postal
 
-Certaines années présentent des prix au mètre carré particulièrement élevés, ce qui justifie l'analyse des valeurs extrêmes.
+![Prix par code postal](reports/figures/prix_par_code_postal.png)
+
+### Répartition
+
+| Code postal | Pourcentage |
+|------------|------------:|
+| 87000 | 57.49 % |
+| 87100 | 40.62 % |
+| 87280 | 1.89 % |
+
+### Interprétation
+
+Le code postal 87280 est fortement sous-représenté.
+
+Les conclusions concernant cette zone doivent être interprétées avec prudence.
 
 ---
 
-# 8. Analyse des biais
+# 9. Corrélation
+
+## Matrice de corrélation
+
+![Matrice de corrélation](reports/figures/correlation_matrix.png)
+
+### Résultats
+
+| Variable | Corrélation avec le prix |
+|-----------|---------:|
+| Surface terrain | 0.211 |
+| Longitude | 0.104 |
+| Surface bâtie | 0.078 |
+| Nombre de pièces | 0.049 |
+| Latitude | 0.038 |
+
+### Interprétation
+
+La corrélation linéaire est faible.
+
+Aucune variable isolée ne permet d'expliquer correctement le prix.
+
+Cette observation explique les faibles résultats de la régression linéaire.
+
+---
+
+# 10. Nuage de points et droite de régression
+
+## Surface vs Log(Prix)
+
+![Régression](reports/figures/regression_surface_logprix.png)
+
+### Interprétation
+
+Une tendance générale à l'augmentation du prix avec la surface est observable.
+
+Cependant, une forte dispersion reste présente, preuve que d'autres variables influencent fortement les prix.
+
+---
+
+# 11. Analyse des valeurs aberrantes
+
+## Boxplot des prix
+
+![Boxplot prix](reports/figures/boxplot_prix.png)
+
+## Boxplot des surfaces
+
+![Boxplot surface](reports/figures/boxplot_surface.png)
+
+### Interprétation
+
+Des observations extrêmes sont visibles dans les deux variables.
+
+Leur étude a permis de définir les seuils de nettoyage utilisés dans le projet.
+
+---
+
+# 12. Analyse des biais
 
 ## Biais géographique
 
 Le modèle est limité à Limoges.
 
-Il ne peut pas être directement utilisé pour d'autres villes.
+Il ne peut pas être directement utilisé dans d'autres villes.
 
 ---
 
@@ -210,81 +269,25 @@ Les maisons sont exclues.
 
 ## Biais d'échantillonnage
 
-Répartition observée :
+Le code postal 87280 est peu représenté.
 
-| Code postal | Pourcentage |
-|------------|------------:|
-| 87000 | 57,49 % |
-| 87100 | 40,62 % |
-| 87280 | 1,89 % |
-
-Le code postal 87280 est fortement sous-représenté.
+Les performances peuvent être moins fiables sur cette zone.
 
 ---
 
 ## Biais résiduels
 
-Certaines variables importantes ne sont pas présentes :
+Certaines variables importantes sont absentes :
 
 - étage ;
 - ascenseur ;
 - état du logement ;
-- proximité des transports ;
-- proximité des commerces.
+- proximité des commerces ;
+- proximité des transports.
 
 ---
 
-# 9. Corrélation
-
-## Matrice de corrélation
-
-Voir :
-
-```text
-reports/figures/correlation_matrix.png
-```
-
-### Résultats principaux
-
-| Variable | Corrélation avec le prix |
-|-----------|--------:|
-| Surface terrain | 0.211 |
-| Longitude | 0.104 |
-| Surface bâtie | 0.078 |
-| Nombre de pièces | 0.049 |
-| Latitude | 0.038 |
-
----
-
-## Interprétation
-
-Aucune variable seule ne permet d'expliquer correctement le prix.
-
-Cela justifie l'utilisation de modèles non linéaires.
-
----
-
-# 10. Importance des variables
-
-## Résultats
-
-| Variable | Importance |
-|-----------|---------:|
-| Latitude | 47.82 % |
-| Surface terrain | 33.60 % |
-| Longitude | 17.60 % |
-| Surface bâtie | 0.78 % |
-| Nombre de pièces | 0.20 % |
-
----
-
-## Interprétation
-
-La localisation constitue le facteur le plus important pour prédire le prix des appartements à Limoges.
-
----
-
-# 11. Benchmark des modèles
+# 13. Benchmark des modèles
 
 ## Modèles testés
 
@@ -308,13 +311,41 @@ La localisation constitue le facteur le plus important pour prédire le prix des
 
 ---
 
-# 12. Explication des métriques
+## Comparaison visuelle
+
+![Benchmark Final](reports/figures/final_benchmark.png)
+
+![Benchmark R²](reports/figures/benchmark_r2.png)
+
+![Benchmark MAE](reports/figures/benchmark_mae.png)
+
+---
+
+# 14. Importance des variables
+
+![Importance](reports/figures/feature_importance.png)
+
+| Variable | Importance |
+|-----------|---------:|
+| Latitude | 47.82 % |
+| Surface terrain | 33.60 % |
+| Longitude | 17.60 % |
+| Surface bâtie | 0.78 % |
+| Nombre de pièces | 0.20 % |
+
+### Interprétation
+
+La localisation représente le principal facteur expliquant le prix des appartements à Limoges.
+
+---
+
+# 15. Explication des métriques
 
 ## MAE
 
 Erreur absolue moyenne.
 
-Elle représente l'erreur moyenne réalisée par le modèle.
+Représente l'erreur moyenne commise par le modèle.
 
 ---
 
@@ -322,7 +353,7 @@ Elle représente l'erreur moyenne réalisée par le modèle.
 
 Racine de l'erreur quadratique moyenne.
 
-Cette métrique pénalise davantage les grosses erreurs.
+Pénalise davantage les grosses erreurs.
 
 ---
 
@@ -330,12 +361,12 @@ Cette métrique pénalise davantage les grosses erreurs.
 
 Coefficient de détermination.
 
-- 0 = très mauvais
-- 1 = parfait
+- 0 : très mauvais modèle
+- 1 : modèle parfait
 
 ---
 
-# 13. Modèle retenu
+# 16. Modèle retenu
 
 Le modèle retenu est :
 
@@ -347,35 +378,25 @@ Résultats :
 - RMSE : 34 463 €
 - R² : 98.36 %
 
-Le modèle explique plus de 98 % de la variation des prix des appartements à Limoges.
+---
+
+# 17. Conclusion
+
+Le projet a permis de développer un système de prédiction des prix des appartements à Limoges à partir des données DVF.
+
+Après nettoyage, analyse, benchmark et interprétation, le modèle XGBoost a obtenu les meilleures performances.
+
+Le système est capable d'expliquer plus de 98 % de la variation observée des prix immobiliers.
 
 ---
 
-## Nuage de points avec droite de régression
-
-Le nuage de points met en évidence la relation entre la surface habitable et le prix des appartements à Limoges.
-
-Afin de limiter l'influence des valeurs extrêmes, une transformation logarithmique a été appliquée au prix.
-
-La droite de régression montre une tendance générale à l'augmentation du prix lorsque la surface augmente.
-
-# 14. Conclusion
-
-Le projet a permis de construire un système d'estimation du prix des appartements à Limoges.
-
-Après analyse, nettoyage et comparaison de plusieurs modèles de Machine Learning, XGBoost a été retenu comme meilleur modèle.
-
-Les résultats obtenus démontrent qu'un modèle basé sur les arbres de décision permet de prédire efficacement le prix des appartements à partir des variables disponibles.
-
----
-
-# 15. Perspectives
+# 18. Perspectives
 
 Améliorations possibles :
 
 - ajout des données INSEE ;
 - ajout des transports ;
-- ajout de l'étage ;
-- ajout de l'état du logement ;
-- ajout d'indicateurs socio-économiques ;
-- amélioration du périmètre géographique.
+- ajout des commerces ;
+- ajout de l'énergie du logement ;
+- ajout des informations de quartier ;
+- extension du modèle à d'autres communes.
