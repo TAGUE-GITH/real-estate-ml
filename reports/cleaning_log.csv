@@ -1,0 +1,5 @@
+Etape,Nombre_lignes
+Dataset brut Haute-Vienne,536545
+Filtre Limoges + Appartement,32733
+Après suppression des valeurs manquantes,9828
+Après suppression des outliers,8271

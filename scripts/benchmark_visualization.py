@@ -4,7 +4,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 
 # ==========================
-# Dossier figures
+# Création du dossier
 # ==========================
 
 os.makedirs(
@@ -13,7 +13,7 @@ os.makedirs(
 )
 
 # ==========================
-# Chargement benchmark
+# Lecture benchmark
 # ==========================
 
 df = pd.read_csv(
@@ -21,18 +21,18 @@ df = pd.read_csv(
 )
 
 # ==========================
-# Conversion R² en %
+# R² en %
 # ==========================
 
-df["R2_percent"] = df["R2"] * 100
-
-print(df)
+df["R2_percent"] = (
+    df["R2"] * 100
+)
 
 # ==========================
-# Graphique R²
+# Benchmark R²
 # ==========================
 
-plt.figure(figsize=(9, 5))
+plt.figure(figsize=(10, 6))
 
 ax = sns.barplot(
     x="Model",
@@ -48,17 +48,19 @@ plt.ylabel(
     "Performance (%)"
 )
 
-plt.ylim(0, 110)
+plt.ylim(
+    0,
+    110
+)
 
-# Affichage des pourcentages
-
-for i, value in enumerate(df["R2_percent"]):
+for i, value in enumerate(
+    df["R2_percent"]
+):
     ax.text(
         i,
         value + 1,
-        f"{value:.2f}%",
+        f"{value:.2f} %",
         ha="center",
-        fontsize=10,
         fontweight="bold"
     )
 
@@ -71,10 +73,10 @@ plt.savefig(
 plt.close()
 
 # ==========================
-# Graphique MAE
+# Benchmark MAE
 # ==========================
 
-plt.figure(figsize=(9, 5))
+plt.figure(figsize=(10, 6))
 
 ax = sns.barplot(
     x="Model",
@@ -83,7 +85,7 @@ ax = sns.barplot(
 )
 
 plt.title(
-    "Erreur moyenne (MAE)"
+    "Erreur moyenne absolue (MAE)"
 )
 
 plt.ylabel(
@@ -95,8 +97,7 @@ for i, value in enumerate(df["MAE"]):
         i,
         value,
         f"{value:,.0f} €",
-        ha="center",
-        fontsize=9
+        ha="center"
     )
 
 plt.tight_layout()
@@ -108,5 +109,5 @@ plt.savefig(
 plt.close()
 
 print(
-    "\nGraphiques enregistrés dans reports/figures"
+    "Graphiques créés : benchmark_r2.png et benchmark_mae.png"
 )

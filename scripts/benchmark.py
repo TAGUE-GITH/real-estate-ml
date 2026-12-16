@@ -1,4 +1,3 @@
-import os
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
@@ -19,16 +18,7 @@ from sklearn.metrics import (
 )
 
 # =====================================
-# Création du dossier reports
-# =====================================
-
-os.makedirs(
-    "reports",
-    exist_ok=True
-)
-
-# =====================================
-# Chargement des données
+# Chargement des données nettoyées
 # =====================================
 
 df = pd.read_csv(
@@ -38,18 +28,17 @@ df = pd.read_csv(
 print("Dataset :", df.shape)
 
 # =====================================
-# Target
+# Variable cible
 # =====================================
 
 y = df["valeur_fonciere"]
 
 # =====================================
-# Features
+# Variables explicatives
 # =====================================
 
 X = df[
     [
-        "type_local",
         "code_postal",
         "surface_reelle_bati",
         "nombre_pieces_principales",
@@ -60,25 +49,18 @@ X = df[
 ]
 
 # =====================================
-# Variables catégorielles
+# Encodage du code postal
 # =====================================
 
 categorical_features = [
-    "type_local",
     "code_postal"
 ]
-
-# =====================================
-# Prétraitement
-# =====================================
 
 preprocessor = ColumnTransformer(
     transformers=[
         (
             "cat",
-            OneHotEncoder(
-                handle_unknown="ignore"
-            ),
+            OneHotEncoder(handle_unknown="ignore"),
             categorical_features
         )
     ],
@@ -86,7 +68,7 @@ preprocessor = ColumnTransformer(
 )
 
 # =====================================
-# Split
+# Train / Test
 # =====================================
 
 X_train, X_test, y_train, y_test = train_test_split(
@@ -96,8 +78,11 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
+print("Train :", X_train.shape)
+print("Test :", X_test.shape)
+
 # =====================================
-# Modèles
+# Modèles à comparer
 # =====================================
 
 models = {
@@ -125,6 +110,8 @@ results = []
 
 for name, model in models.items():
 
+    print(f"\nEntraînement : {name}")
+
     pipeline = Pipeline(
         steps=[
             (
@@ -137,8 +124,6 @@ for name, model in models.items():
             )
         ]
     )
-
-    print(f"\nEntraînement : {name}")
 
     pipeline.fit(
         X_train,
@@ -168,9 +153,9 @@ for name, model in models.items():
 
     results.append([
         name,
-        mae,
-        rmse,
-        r2
+        round(mae, 2),
+        round(rmse, 2),
+        round(r2, 4)
     ])
 
 # =====================================
@@ -187,12 +172,8 @@ results_df = pd.DataFrame(
     ]
 )
 
-print("\n===== BENCHMARK =====")
+print("\n===== BENCHMARK FINAL LIMOGES =====")
 print(results_df)
-
-# =====================================
-# Sauvegarde
-# =====================================
 
 results_df.to_csv(
     "reports/benchmark_results.csv",
