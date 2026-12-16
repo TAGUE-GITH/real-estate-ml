@@ -25,12 +25,22 @@ df = df[
 # Maison et Appartement
 # =====================================
 
+# Limoges uniquement
+
 df = df[
-    df["type_local"].isin(
-        ["Maison", "Appartement"]
-    )
+    df["nom_commune"] == "Limoges"
 ]
 
+# Appartements uniquement
+
+df = df[
+    df["type_local"] == "Appartement"
+]
+
+print(
+    "Après filtre Limoges + Appartement :",
+    df.shape
+)
 # =====================================
 # Colonnes utiles
 # =====================================
