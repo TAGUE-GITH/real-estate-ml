@@ -1,28 +1,39 @@
 # Projet Machine Learning
-# Estimation des prix des appartements à Limoges
+# Estimation du prix des appartements à Limoges
 
 ---
 
-# 1. Contexte
+# 1. Introduction
 
-## Présentation
+## Contexte
 
-L'objectif de ce projet est de développer un système de prédiction capable d'estimer le prix des appartements situés à Limoges à partir des données DVF (Demandes de Valeurs Foncières).
+Le marché immobilier dépend de nombreux critères :
 
-Le projet suit une démarche de type CRISP-DM et intègre également les notions de qualité des données, biais et nettoyage étudiées dans le module PDD.
+- localisation ;
+- surface habitable ;
+- nombre de pièces ;
+- caractéristiques du logement.
+
+L'objectif de ce projet est de développer un système capable d'estimer automatiquement le prix d'un appartement situé à Limoges à partir des données DVF.
 
 ---
 
-# 2. Objectif métier
+# 2. Objectif
 
-Le marché immobilier dépend de nombreux paramètres :
+Construire un modèle de Machine Learning permettant de prédire la valeur d'un appartement à Limoges.
+
+Variables utilisées :
 
 - surface habitable ;
 - nombre de pièces ;
-- localisation ;
-- caractéristiques du logement.
+- surface du terrain ;
+- code postal ;
+- latitude ;
+- longitude.
 
-Nous souhaitons construire un modèle capable d'estimer automatiquement le prix d'un appartement à partir de ces informations.
+Variable cible :
+
+- valeur_fonciere
 
 ---
 
@@ -30,33 +41,34 @@ Nous souhaitons construire un modèle capable d'estimer automatiquement le prix 
 
 ## Source
 
-Données DVF (Demandes de Valeurs Foncières).
+DVF (Demandes de Valeurs Foncières)
 
 Périmètre retenu :
 
-- Commune de Limoges ;
-- Appartements uniquement.
+- Commune : Limoges
+- Type de bien : Appartement
 
 ---
 
-## Jeu de données brut
+## Taille du dataset
 
-Dataset initial :
+Dataset brut :
 
-- 536 545 lignes ;
-- 41 colonnes.
+- 536 545 lignes
+- 41 colonnes
 
 ---
 
-# 4. Préparation des données
+# 4. Nettoyage des données
 
-Les opérations suivantes ont été réalisées :
+## Processus
 
-- filtrage sur la commune de Limoges ;
-- conservation des appartements uniquement ;
-- conversion des types ;
-- suppression des valeurs manquantes ;
-- suppression des valeurs aberrantes.
+Étapes réalisées :
+
+1. Filtrage Limoges
+2. Filtrage Appartement
+3. Suppression des valeurs manquantes
+4. Suppression des valeurs aberrantes
 
 ---
 
@@ -71,7 +83,7 @@ Les opérations suivantes ont été réalisées :
 
 Dataset final :
 
-- 8 271 appartements.
+- 8 271 appartements
 
 ---
 
@@ -89,13 +101,13 @@ Dataset final :
 
 ## Interprétation
 
-Les colonnes utilisées pour le Machine Learning ne contiennent plus de valeurs manquantes.
+Les colonnes utilisées pour la modélisation ne présentent aucune valeur manquante.
 
-Le dataset final présente une complétude de 100 %.
+Le jeu de données final est entièrement exploitable pour le Machine Learning.
 
 ---
 
-# 6. Analyse exploratoire des données (EDA)
+# 6. Analyse Exploratoire des Données
 
 ## Statistiques descriptives
 
@@ -116,9 +128,7 @@ Le dataset final présente une complétude de 100 %.
 
 ### Interprétation
 
-La distribution montre une forte dispersion des prix immobiliers.
-
-On observe quelques biens de très grande valeur qui influencent la moyenne générale.
+La distribution des prix présente une forte dispersion. Quelques biens très coûteux augmentent significativement la moyenne.
 
 ---
 
@@ -128,63 +138,52 @@ On observe quelques biens de très grande valeur qui influencent la moyenne gén
 
 ### Interprétation
 
-La majorité des appartements possède une surface relativement faible, ce qui explique la moyenne proche de 43 m².
+La majorité des appartements possède une surface relativement faible, proche de 43 m².
 
 ---
 
-# Distribution logarithmique des prix
+## Distribution logarithmique des prix
 
-![Distribution logarithmique des prix](reports/figures/log_prix_limoges.png)
+![Distribution logarithmique](reports/figures/log_prix_limoges.png)
 
-## Pourquoi utiliser log(prix) ?
+### Interprétation
 
-Les prix immobiliers présentent une forte dispersion.
+Une transformation logarithmique a été appliquée afin de réduire l'effet des valeurs extrêmes et de mieux visualiser la répartition générale des prix.
 
-Par exemple :
-
-- Appartement à 20 000 €
-- Appartement à 200 000 €
-- Appartement à 1 850 000 €
-
-Les très grandes valeurs rendent la visualisation difficile.
-
-Une transformation logarithmique a donc été appliquée :
-
-```python
-log_prix = np.log1p(valeur_fonciere)
-```
-
-## Interprétation
-
-La distribution logarithmique permet de réduire l'influence des valeurs extrêmes.
-
-Elle facilite l'observation de la répartition des prix des appartements à Limoges et améliore l'interprétation des analyses exploratoires.
-
+---
 
 # 7. Analyse temporelle
 
-## Nombre de transactions par année
+## Prix moyen des appartements par année
 
-![Transactions](reports/figures/transactions_par_annee.png)
+![Prix moyen annuel](reports/figures/prix_moyen_par_annee_limoges.png)
+
+### Résultats
+
+| Année | Prix moyen |
+|---------|---------:|
+| 2021 | 201 065 € |
+| 2022 | 212 754 € |
+| 2023 | 167 487 € |
+| 2024 | 642 241 € |
+| 2025 | 1 209 141 € |
+| 2026 | 150 374 € |
+
+### Interprétation
+
+Les années 2024 et 2025 présentent des valeurs moyennes particulièrement élevées.
+
+L'analyse détaillée montre que ces résultats sont influencés par plusieurs ventes atypiques.
 
 ---
 
-## Prix moyen par année
+## Prix au m² par année
 
-![Prix par année](reports/figures/prix_moyen_par_annee.png)
+![Boxplot prix m²](reports/figures/boxplot_prix_m2_par_annee.png)
 
----
+### Interprétation
 
-## Prix moyen au m²
-
-| Année | Transactions | Prix moyen | Prix moyen/m² |
-|---------|---------:|---------:|---------:|
-| 2021 | 4155 | 201 065 € | 5 529 €/m² |
-| 2022 | 7272 | 212 754 € | 5 801 €/m² |
-| 2023 | 5871 | 167 487 € | 4 113 €/m² |
-| 2024 | 5919 | 642 241 € | 30 384 €/m² |
-| 2025 | 7233 | 1 209 141 € | 23 206 €/m² |
-| 2026 | 2610 | 150 374 € | 3 783 €/m² |
+Le boxplot met en évidence la présence de nombreuses valeurs extrêmes, notamment en 2024 et 2025.
 
 ---
 
@@ -196,7 +195,7 @@ Elle facilite l'observation de la répartition des prix des appartements à Limo
 
 ### Répartition
 
-| Code postal | Pourcentage |
+| Code postal | Part du dataset |
 |------------|------------:|
 | 87000 | 57.49 % |
 | 87100 | 40.62 % |
@@ -204,9 +203,9 @@ Elle facilite l'observation de la répartition des prix des appartements à Limo
 
 ### Interprétation
 
-Le code postal 87280 est fortement sous-représenté.
+Le code postal 87280 est sous-représenté et présente un prix moyen très supérieur aux autres zones.
 
-Les conclusions concernant cette zone doivent être interprétées avec prudence.
+Les résultats doivent donc être interprétés avec prudence.
 
 ---
 
@@ -214,39 +213,29 @@ Les conclusions concernant cette zone doivent être interprétées avec prudence
 
 ## Matrice de corrélation
 
-![Matrice de corrélation](reports/figures/correlation_matrix.png)
-
-### Résultats
-
-| Variable | Corrélation avec le prix |
-|-----------|---------:|
-| Surface terrain | 0.211 |
-| Longitude | 0.104 |
-| Surface bâtie | 0.078 |
-| Nombre de pièces | 0.049 |
-| Latitude | 0.038 |
+![Corrélation](reports/figures/correlation_matrix.png)
 
 ### Interprétation
 
-La corrélation linéaire est faible.
+Les corrélations linéaires observées sont faibles.
 
-Aucune variable isolée ne permet d'expliquer correctement le prix.
+Aucune variable seule ne permet d'expliquer correctement le prix des appartements.
 
-Cette observation explique les faibles résultats de la régression linéaire.
+Cette observation justifie l'utilisation de modèles plus complexes que la régression linéaire.
 
 ---
 
 # 10. Nuage de points et droite de régression
 
-## Surface vs Log(Prix)
+## Surface habitable VS Log(Prix)
 
 ![Régression](reports/figures/regression_surface_logprix.png)
 
 ### Interprétation
 
-Une tendance générale à l'augmentation du prix avec la surface est observable.
+La tendance générale montre que le prix augmente avec la surface.
 
-Cependant, une forte dispersion reste présente, preuve que d'autres variables influencent fortement les prix.
+Cependant, la dispersion observée confirme que d'autres facteurs influencent fortement la valeur des appartements.
 
 ---
 
@@ -262,9 +251,9 @@ Cependant, une forte dispersion reste présente, preuve que d'autres variables i
 
 ### Interprétation
 
-Des observations extrêmes sont visibles dans les deux variables.
+Des observations extrêmes sont visibles dans les deux distributions.
 
-Leur étude a permis de définir les seuils de nettoyage utilisés dans le projet.
+Le filtrage des outliers a permis de réduire leur impact sur les modèles.
 
 ---
 
@@ -272,15 +261,15 @@ Leur étude a permis de définir les seuils de nettoyage utilisés dans le proje
 
 ## Biais géographique
 
-Le modèle est limité à Limoges.
+Le modèle est limité à la commune de Limoges.
 
-Il ne peut pas être directement utilisé dans d'autres villes.
+Il ne peut pas être généralisé à l'ensemble de la France.
 
 ---
 
 ## Biais de sélection
 
-L'étude porte uniquement sur les appartements.
+L'étude concerne uniquement les appartements.
 
 Les maisons sont exclues.
 
@@ -288,61 +277,15 @@ Les maisons sont exclues.
 
 ## Biais d'échantillonnage
 
-Le code postal 87280 est peu représenté.
+Le code postal 87280 représente moins de 2 % des observations.
 
-Les performances peuvent être moins fiables sur cette zone.
-
----
-
-## Biais résiduels
-
-Certaines variables importantes sont absentes :
-
-- étage ;
-- ascenseur ;
-- état du logement ;
-- proximité des commerces ;
-- proximité des transports.
+Les prédictions sur cette zone sont donc potentiellement moins fiables.
 
 ---
 
-# 13. Benchmark des modèles
+# 13. Importance des variables
 
-## Modèles testés
-
-- Linear Regression
-- Decision Tree
-- Random Forest
-- XGBoost
-- LightGBM
-
----
-
-## Résultats
-
-| Modèle | MAE | RMSE | R² |
-|---------|---------:|---------:|---------:|
-| Linear Regression | 163 469 € | 238 037 € | 21.92 % |
-| Decision Tree | 10 292 € | 35 018 € | 98.31 % |
-| Random Forest | 12 367 € | 35 835 € | 98.23 % |
-| XGBoost | 16 515 € | 34 463 € | 98.36 % |
-| LightGBM | 36 438 € | 52 677 € | 96.18 % |
-
----
-
-## Comparaison visuelle
-
-![Benchmark Final](reports/figures/final_benchmark.png)
-
-![Benchmark R²](reports/figures/benchmark_r2.png)
-
-![Benchmark MAE](reports/figures/benchmark_mae.png)
-
----
-
-# 14. Importance des variables
-
-![Importance](reports/figures/feature_importance.png)
+![Importance des variables](reports/figures/feature_importance.png)
 
 | Variable | Importance |
 |-----------|---------:|
@@ -354,7 +297,31 @@ Certaines variables importantes sont absentes :
 
 ### Interprétation
 
-La localisation représente le principal facteur expliquant le prix des appartements à Limoges.
+La localisation constitue le facteur principal dans la détermination des prix immobiliers à Limoges.
+
+---
+
+# 14. Benchmark des modèles
+
+## Comparaison des modèles
+
+| Modèle | MAE | RMSE | R² |
+|---------|---------:|---------:|---------:|
+| Linear Regression | 163 469 € | 238 037 € | 21.92 % |
+| Decision Tree | 10 292 € | 35 018 € | 98.31 % |
+| Random Forest | 12 367 € | 35 835 € | 98.23 % |
+| XGBoost | 16 515 € | 34 463 € | 98.36 % |
+| LightGBM | 36 438 € | 52 677 € | 96.18 % |
+
+---
+
+## Visualisation du benchmark
+
+![Benchmark final](reports/figures/final_benchmark.png)
+
+![Benchmark R²](reports/figures/benchmark_r2.png)
+
+![Benchmark MAE](reports/figures/benchmark_mae.png)
 
 ---
 
@@ -364,7 +331,7 @@ La localisation représente le principal facteur expliquant le prix des appartem
 
 Erreur absolue moyenne.
 
-Représente l'erreur moyenne commise par le modèle.
+Mesure l'erreur moyenne commise par le modèle.
 
 ---
 
@@ -380,8 +347,8 @@ Pénalise davantage les grosses erreurs.
 
 Coefficient de détermination.
 
-- 0 : très mauvais modèle
-- 1 : modèle parfait
+- 0 = très mauvais modèle
+- 1 = modèle parfait
 
 ---
 
@@ -401,9 +368,9 @@ Résultats :
 
 # 17. Conclusion
 
-Le projet a permis de développer un système de prédiction des prix des appartements à Limoges à partir des données DVF.
+Le projet a permis de construire un système de prédiction du prix des appartements à Limoges à partir des données DVF.
 
-Après nettoyage, analyse, benchmark et interprétation, le modèle XGBoost a obtenu les meilleures performances.
+Après nettoyage, analyse exploratoire, benchmark et interprétation, le modèle XGBoost a obtenu les meilleures performances.
 
 Le système est capable d'expliquer plus de 98 % de la variation observée des prix immobiliers.
 
@@ -411,11 +378,10 @@ Le système est capable d'expliquer plus de 98 % de la variation observée des p
 
 # 18. Perspectives
 
-Améliorations possibles :
+Améliorations envisageables :
 
-- ajout des données INSEE ;
+- intégration des données INSEE ;
+- ajout d'indicateurs de quartier ;
 - ajout des transports ;
-- ajout des commerces ;
 - ajout de l'énergie du logement ;
-- ajout des informations de quartier ;
-- extension du modèle à d'autres communes.
+- extension à d'autres communes.
