@@ -132,15 +132,34 @@ La majorité des appartements possède une surface relativement faible, ce qui e
 
 ---
 
-## Distribution logarithmique des prix
+# Distribution logarithmique des prix
 
-![Distribution logarithmique](reports/figures/log_prix_distribution.png)
+![Distribution logarithmique des prix](reports/figures/log_prix_limoges.png)
 
-### Interprétation
+## Pourquoi utiliser log(prix) ?
 
-Une transformation logarithmique a été appliquée afin de réduire l'influence des valeurs extrêmes et de faciliter l'interprétation des distributions.
+Les prix immobiliers présentent une forte dispersion.
 
----
+Par exemple :
+
+- Appartement à 20 000 €
+- Appartement à 200 000 €
+- Appartement à 1 850 000 €
+
+Les très grandes valeurs rendent la visualisation difficile.
+
+Une transformation logarithmique a donc été appliquée :
+
+```python
+log_prix = np.log1p(valeur_fonciere)
+```
+
+## Interprétation
+
+La distribution logarithmique permet de réduire l'influence des valeurs extrêmes.
+
+Elle facilite l'observation de la répartition des prix des appartements à Limoges et améliore l'interprétation des analyses exploratoires.
+
 
 # 7. Analyse temporelle
 
