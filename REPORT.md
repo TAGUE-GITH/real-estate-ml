@@ -1,401 +1,381 @@
-# Projet Machine Learning - Estimation Immobilière
+# Estimation Immobilière des Appartements à Limoges
 
-## 1. Business Understanding
+## 1. Contexte du projet
 
-Objectif :
+### Problématique
 
-Développer un modèle capable d'estimer le prix d'un bien immobilier à partir des données DVF.
-
-Zone étudiée :
-
-- Seine-et-Marne (77)
-
-Type de biens :
-
-- Appartement
-- Maison
-
----
-
-## 2. Data Understanding
-
-Dataset DVF :
-
-- 1 086 096 lignes
-- 41 colonnes
-
-Transactions par année :
-
-| Année | Nombre de transactions |
-|---------|---------|
-| 2021 | 154 536 |
-| 2022 | 253 848 |
-| 2023 | 201 525 |
-| 2024 | 188 094 |
-| 2025 | 193 218 |
-| 2026 | 86 697 |
-
-Prix moyen par année :
-
-| Année | Prix moyen |
-|---------|---------|
-| 2021 | 796 214 € |
-| 2022 | 869 711 € |
-| 2023 | 1 111 876 € |
-| 2024 | 1 241 597 € |
-| 2025 | 896 305 € |
-| 2026 | 691 947 € |
-
----
-
-## 3. Data Preparation
-
-Actions réalisées :
-
-- Filtrage des ventes
-- Conservation des maisons et appartements
-- Suppression des valeurs manquantes
-- Suppression des valeurs aberrantes
-- Conversion des données numériques
-
-Dataset final :
-
-- 213 663 lignes
-- 8 colonnes
-
----
-
-# 4. Modelling
-
-## Régression Linéaire V1
-
-Résultats :
-
-- MAE : 871 071 €
-- RMSE : 2 935 026 €
-- R² : 0.1571
-
-### Interprétation
-
-Ce premier modèle utilise uniquement les variables numériques.
-
-Le MAE de 871 071 € indique que le modèle se trompe en moyenne de plus de 870 000 € sur l'estimation d'un bien immobilier.
-
-Le coefficient R² de 0.1571 signifie que le modèle n'explique qu'environ 15,71 % de la variation des prix immobiliers.
-
-Les performances sont insuffisantes pour une utilisation réaliste.
-
----
-
-## Régression Linéaire V2
-
-Résultats :
-
-- MAE : 861 450 €
-- RMSE : 2 563 481 €
-- R² : 0.3570
-
-### Interprétation
-
-Cette seconde version intègre les variables :
-
-- type_local
-- code_postal
-
-Les résultats sont meilleurs.
-
-Le R² passe de 0.1571 à 0.3570.
-
-Cette amélioration montre que le type du bien et sa localisation ont une influence importante sur le prix immobilier.
-
-Cependant, les performances restent limitées.
-
----
-
-## Random Forest
-
-Résultats :
-
-- MAE : 31 201 €
-- RMSE : 325 107 €
-- R² : 0.9897
-
-### Interprétation
-
-Le Random Forest produit des résultats très supérieurs à ceux de la régression linéaire.
-
-Le MAE de 31 201 € signifie que le modèle se trompe en moyenne d'environ 31 201 €.
-
-Le coefficient R² de 0.9897 indique que le modèle explique près de 99 % de la variation des prix immobiliers.
-
-Ce résultat montre que la relation entre les caractéristiques d'un bien immobilier et son prix est fortement non linéaire.
-
-Le modèle Random Forest est donc retenu comme modèle final du projet.
-
----
-
-# 5. Signification des métriques
-
-## MAE (Mean Absolute Error)
-
-Le MAE représente l'erreur moyenne absolue entre le prix réel et le prix prédit.
-
-Exemple :
-
-Prix réel :
-
-300 000 €
-
-Prix prédit :
-
-330 000 €
-
-Erreur :
-
-30 000 €
-
-Plus le MAE est faible, plus le modèle est précis.
-
----
-
-## RMSE (Root Mean Squared Error)
-
-Le RMSE mesure également l'erreur de prédiction mais pénalise davantage les grosses erreurs.
-
-Cette métrique est utile pour détecter les situations où le modèle commet parfois des erreurs très importantes.
-
-Plus le RMSE est faible, meilleur est le modèle.
-
----
-
-## R² (Coefficient de détermination)
-
-Le coefficient R² mesure la qualité globale du modèle.
-
-Valeurs possibles :
-
-- 0 : très mauvais modèle
-- 1 : modèle parfait
-
-Interprétation :
-
-- R² = 0.15 → modèle faible
-- R² = 0.35 → modèle moyen
-- R² = 0.99 → excellent modèle
-
-Dans notre projet :
-
-R² = 0.9897
-
-Le modèle explique donc environ 98,97 % de la variation observée des prix immobiliers.
-
-## Benchmark des modèles
-
-Trois modèles ont été comparés :
-
-- Régression Linéaire
-- Decision Tree
-- Random Forest
-
-Les résultats montrent que la Régression Linéaire obtient des performances nettement inférieures aux méthodes basées sur les arbres.
-
-Le meilleur score est obtenu par le Decision Tree :
-
-- MAE : 16 861 €
-- RMSE : 305 534 €
-- R² : 0.9909
-
-Le Random Forest présente également d'excellentes performances :
-
-- MAE : 31 201 €
-- RMSE : 325 107 €
-- R² : 0.9897
-
-Les graphiques de benchmark permettent de visualiser clairement cette différence de performance.
-
-## Taux de performance des modèles
-
-Le coefficient R² a été converti en pourcentage afin de faciliter l'interprétation.
-
-| Modèle | Pourcentage de performance |
-|----------|----------|
-| Linear Regression | 35.70 % |
-| Decision Tree | 99.09 % |
-| Random Forest | 98.97 % |
-
-Le Decision Tree et le Random Forest expliquent presque 99 % de la variation des prix immobiliers alors que la régression linéaire n'explique qu'environ 36 % de cette variation.
-
-# 1.1 Solution proposée
-
-## Problème
-
-L'estimation du prix d'un bien immobilier est complexe car elle dépend de plusieurs facteurs :
+L'estimation du prix d'un appartement est un problème complexe car la valeur d'un bien dépend de nombreux facteurs :
 
 - surface habitable ;
 - nombre de pièces ;
+- emplacement ;
+- environnement géographique ;
+- caractéristiques du logement.
+
+L'objectif est de construire un système capable d'estimer automatiquement le prix d'un appartement à partir des données DVF.
+
+---
+
+## 2. Objectif
+
+Développer un modèle de Machine Learning permettant de prédire le prix d'un appartement situé à Limoges.
+
+Entrées :
+
+- surface réelle bâtie ;
+- nombre de pièces ;
 - surface du terrain ;
-- localisation géographique ;
-- type de bien.
+- longitude ;
+- latitude ;
+- code postal.
 
-Une estimation manuelle peut être imprécise et nécessite souvent l'intervention d'experts.
+Sortie :
 
-## Solution
+- prix estimé.
 
-La solution proposée consiste à développer un système de prédiction du prix immobilier basé sur les données DVF (Demandes de Valeurs Foncières).
+---
 
-Le système suit les étapes suivantes :
+# 3. Compréhension des données
 
-```text
-DVF
- ↓
-Prétraitement
- ↓
-Nettoyage des données
- ↓
-Analyse exploratoire (EDA)
- ↓
-Entraînement des modèles
- ↓
-Benchmark
- ↓
-Sélection du meilleur modèle
- ↓
-Prédiction du prix immobilier
-```
+## Source
 
-## Modèles étudiés
+Données DVF (Demandes de Valeurs Foncières).
 
-Trois modèles ont été comparés :
+Périmètre retenu :
 
-- Régression Linéaire
-- Decision Tree Regressor
-- Random Forest Regressor
+- Commune de Limoges
+- Appartements uniquement
 
-## Modèle retenu
+---
 
-À l'issue du benchmark, le modèle retenu est :
+## Taille du dataset brut
 
-```text
-Decision Tree Regressor
-```
+Dataset initial :
 
-Résultats obtenus :
+- 536 545 lignes
+- 41 colonnes
 
-- MAE : 16 861 €
-- RMSE : 305 535 €
-- R² : 99.09 %
+---
 
-## Apport de la solution
+# 4. Préparation des données
 
-Cette solution permet :
+## Étapes réalisées
 
-- d'estimer automatiquement le prix d'un bien immobilier ;
-- d'exploiter les données DVF des cinq dernières années ;
-- d'obtenir une précision élevée ;
-- d'aider à la prise de décision dans le domaine immobilier.
+### 1. Filtrage géographique
 
-## Conclusion
+Conservation uniquement :
 
-La solution développée répond à l'objectif du projet en proposant un moteur de prédiction capable d'estimer le prix d'un bien immobilier avec un très haut niveau de précision.
+- Commune = Limoges
 
-![Nom du graphique](reports/figures/correlation_matrix.png)
+---
+
+### 2. Filtrage du type de bien
+
+Conservation uniquement :
+
+- Appartement
+
+---
+
+### 3. Gestion des valeurs manquantes
+
+Suppression des lignes contenant :
+
+- prix manquant ;
+- surface manquante ;
+- coordonnées manquantes.
+
+---
+
+### 4. Gestion des valeurs aberrantes
+
+Suppression des :
+
+- prix trop faibles ;
+- prix anormalement élevés ;
+- surfaces incohérentes.
+
+---
+
+## Impact du nettoyage
+
+| Étape | Nombre de lignes |
+|---------|---------:|
+| Dataset brut | 536 545 |
+| Limoges + Appartement | 32 733 |
+| Après suppression des valeurs manquantes | 9 828 |
+| Après suppression des valeurs aberrantes | 8 271 |
+
+Dataset final :
+
+- 8 271 appartements.
+
+---
+
+# 5. Audit qualité des données
+
+## Résultats
+
+| Indicateur | Valeur |
+|------------|---------|
+| Nombre de lignes | 8 271 |
+| Nombre de colonnes | 8 |
+| Valeurs manquantes | 0 % |
+| Complétude | 100 % |
+| Doublons détectés | 6 269 |
+
+---
+
+## Interprétation
+
+Le dataset final présente une complétude de 100 %.
+
+Aucune valeur manquante n'est présente dans les colonnes exploitées par les modèles.
+
+---
+
+# 6. Analyse Exploratoire (EDA)
+
+## Population étudiée
+
+Nombre d'appartements :
+
+- 8 271
+
+---
+
+## Statistiques descriptives
+
+| Indicateur | Valeur |
+|------------|---------|
+| Prix moyen | 380 002 € |
+| Prix médian | 309 000 € |
+| Prix minimum | 20 000 € |
+| Prix maximum | 1 850 000 € |
+| Surface moyenne | 42,91 m² |
+| Nombre moyen de pièces | 1,87 |
+
+---
+
+## Interprétation
+
+Le prix moyen est supérieur au prix médian.
+
+Cela indique que certains biens très coûteux tirent la moyenne vers le haut.
+
+La surface moyenne observée est relativement modeste, ce qui suggère une forte présence de petits appartements.
+
+---
+
+# 7. Prix au mètre carré
+
+## Résultats
+
+| Année | Transactions | Prix moyen | Prix moyen/m² |
+|---------|---------:|---------:|---------:|
+| 2021 | 4155 | 201 065 € | 5 529 €/m² |
+| 2022 | 7272 | 212 754 € | 5 801 €/m² |
+| 2023 | 5871 | 167 487 € | 4 113 €/m² |
+| 2024 | 5919 | 642 241 € | 30 384 €/m² |
+| 2025 | 7233 | 1 209 141 € | 23 206 €/m² |
+| 2026 | 2610 | 150 374 € | 3 783 €/m² |
+
+---
+
+## Interprétation
+
+Des variations importantes sont observées entre les années.
+
+Certaines années présentent des prix au mètre carré particulièrement élevés, ce qui justifie l'analyse des valeurs extrêmes.
+
+---
+
+# 8. Analyse des biais
+
+## Biais géographique
+
+Le modèle est limité à Limoges.
+
+Il ne peut pas être directement utilisé pour d'autres villes.
+
+---
+
+## Biais de sélection
+
+L'étude porte uniquement sur les appartements.
+
+Les maisons sont exclues.
+
+---
+
+## Biais d'échantillonnage
+
+Répartition observée :
+
+| Code postal | Pourcentage |
+|------------|------------:|
+| 87000 | 57,49 % |
+| 87100 | 40,62 % |
+| 87280 | 1,89 % |
+
+Le code postal 87280 est fortement sous-représenté.
+
+---
+
+## Biais résiduels
+
+Certaines variables importantes ne sont pas présentes :
+
+- étage ;
+- ascenseur ;
+- état du logement ;
+- proximité des transports ;
+- proximité des commerces.
+
+---
+
+# 9. Corrélation
 
 ## Matrice de corrélation
 
-La matrice de corrélation permet d'identifier les variables les plus liées au prix immobilier.
+Voir :
 
-![Matrice de corrélation](reports/figures/correlation_matrix.png)
-
-## Distribution des prix
-
-![Distribution des prix](reports/figures/prix_distribution.png)
-
-## Distribution des surfaces
-
-![Distribution des surfaces](reports/figures/surface_distribution.png)
-
-## Transactions par année
-
-![Transactions par année](reports/figures/transactions_par_annee.png)
-
-## Prix moyen par année
-
-![Prix moyen par année](reports/figures/prix_moyen_par_annee.png)
-
-## Benchmark des modèles
-
-![Benchmark R2](reports/figures/benchmark_r2.png)
-
-## Benchmark MAE
-
-![Benchmark MAE](reports/figures/benchmark_mae.png)
-
-## Relation entre la surface et le prix
-
-Le nuage de points met en évidence la relation entre la surface réelle bâtie et la valeur foncière.
-
-La droite de régression montre une tendance générale à l’augmentation du prix lorsque la surface augmente.
-
-Toutefois, la dispersion importante des points indique que d’autres variables influencent fortement le prix immobilier, notamment la localisation et le type de bien.
-
-![Régression Surface Prix](reports/figures/regression_surface_prix.png)
-
-Analyse :
-
-Le nuage de points montre que la relation entre la surface habitable et le prix n'est pas purement linéaire.
-
-La présence de valeurs extrêmes influence fortement la droite de régression.
-
-Cette observation explique en partie les faibles performances de la régression linéaire et justifie l'utilisation de modèles plus complexes tels que Decision Tree et Random Forest.
-
-# Analyse logarithmique des prix
-
-## Pourquoi utiliser log(prix) ?
-
-Les prix immobiliers présentent souvent une forte dispersion.
-
-Par exemple :
-
-- Appartement à 80 000 €
-- Appartement à 250 000 €
-- Appartement à 1 500 000 €
-
-La présence de biens très chers rend les graphiques difficiles à interpréter.
-
-Pour réduire l'influence de ces valeurs extrêmes, une transformation logarithmique a été appliquée :
-
-```python
-log_prix = np.log1p(valeur_fonciere)
+```text
+reports/figures/correlation_matrix.png
 ```
 
----
+### Résultats principaux
 
-## Distribution de log(prix)
-
-![Distribution du log(prix)](reports/figures/log_prix_distribution.png)
-
-### Interprétation
-
-La distribution des prix transformés est plus équilibrée et plus facilement exploitable que la distribution des prix bruts.
-
-Cette transformation permet de mieux observer la répartition générale des appartements et réduit l'effet des valeurs extrêmes.
+| Variable | Corrélation avec le prix |
+|-----------|--------:|
+| Surface terrain | 0.211 |
+| Longitude | 0.104 |
+| Surface bâtie | 0.078 |
+| Nombre de pièces | 0.049 |
+| Latitude | 0.038 |
 
 ---
 
-## Relation entre la surface et le log(prix)
+## Interprétation
 
-![Surface vs log(prix)](reports/figures/surface_vs_log_prix.png)
+Aucune variable seule ne permet d'expliquer correctement le prix.
 
-### Interprétation
+Cela justifie l'utilisation de modèles non linéaires.
 
-Le nuage de points met en évidence la relation entre la surface habitable des appartements et leur prix transformé.
+---
+
+# 10. Importance des variables
+
+## Résultats
+
+| Variable | Importance |
+|-----------|---------:|
+| Latitude | 47.82 % |
+| Surface terrain | 33.60 % |
+| Longitude | 17.60 % |
+| Surface bâtie | 0.78 % |
+| Nombre de pièces | 0.20 % |
+
+---
+
+## Interprétation
+
+La localisation constitue le facteur le plus important pour prédire le prix des appartements à Limoges.
+
+---
+
+# 11. Benchmark des modèles
+
+## Modèles testés
+
+- Linear Regression
+- Decision Tree
+- Random Forest
+- XGBoost
+- LightGBM
+
+---
+
+## Résultats
+
+| Modèle | MAE | RMSE | R² |
+|---------|---------:|---------:|---------:|
+| Linear Regression | 163 469 € | 238 037 € | 21.92 % |
+| Decision Tree | 10 292 € | 35 018 € | 98.31 % |
+| Random Forest | 12 367 € | 35 835 € | 98.23 % |
+| XGBoost | 16 515 € | 34 463 € | 98.36 % |
+| LightGBM | 36 438 € | 52 677 € | 96.18 % |
+
+---
+
+# 12. Explication des métriques
+
+## MAE
+
+Erreur absolue moyenne.
+
+Elle représente l'erreur moyenne réalisée par le modèle.
+
+---
+
+## RMSE
+
+Racine de l'erreur quadratique moyenne.
+
+Cette métrique pénalise davantage les grosses erreurs.
+
+---
+
+## R²
+
+Coefficient de détermination.
+
+- 0 = très mauvais
+- 1 = parfait
+
+---
+
+# 13. Modèle retenu
+
+Le modèle retenu est :
+
+## XGBoost
+
+Résultats :
+
+- MAE : 16 515 €
+- RMSE : 34 463 €
+- R² : 98.36 %
+
+Le modèle explique plus de 98 % de la variation des prix des appartements à Limoges.
+
+---
+
+## Nuage de points avec droite de régression
+
+Le nuage de points met en évidence la relation entre la surface habitable et le prix des appartements à Limoges.
+
+Afin de limiter l'influence des valeurs extrêmes, une transformation logarithmique a été appliquée au prix.
 
 La droite de régression montre une tendance générale à l'augmentation du prix lorsque la surface augmente.
 
-Toutefois, la dispersion des points indique que d'autres variables influencent également la valeur d'un appartement, notamment :
+# 14. Conclusion
 
-- le code postal ;
-- la localisation géographique ;
-- l'environnement du bien.
+Le projet a permis de construire un système d'estimation du prix des appartements à Limoges.
 
-Cette observation explique pourquoi les modèles basés sur les arbres de décision obtiennent de meilleures performances que la régression linéaire.
+Après analyse, nettoyage et comparaison de plusieurs modèles de Machine Learning, XGBoost a été retenu comme meilleur modèle.
+
+Les résultats obtenus démontrent qu'un modèle basé sur les arbres de décision permet de prédire efficacement le prix des appartements à partir des variables disponibles.
+
+---
+
+# 15. Perspectives
+
+Améliorations possibles :
+
+- ajout des données INSEE ;
+- ajout des transports ;
+- ajout de l'étage ;
+- ajout de l'état du logement ;
+- ajout d'indicateurs socio-économiques ;
+- amélioration du périmètre géographique.

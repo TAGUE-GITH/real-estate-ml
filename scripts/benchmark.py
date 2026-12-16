@@ -11,15 +11,18 @@ from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
 from sklearn.ensemble import RandomForestRegressor
 
+from xgboost import XGBRegressor
+from lightgbm import LGBMRegressor
+
 from sklearn.metrics import (
     mean_absolute_error,
     mean_squared_error,
     r2_score
 )
 
-# =====================================
-# Chargement des données nettoyées
-# =====================================
+# ==========================
+# Chargement
+# ==========================
 
 df = pd.read_csv(
     "data/processed/cleaned_data.csv"
@@ -27,15 +30,15 @@ df = pd.read_csv(
 
 print("Dataset :", df.shape)
 
-# =====================================
-# Variable cible
-# =====================================
+# ==========================
+# Target
+# ==========================
 
 y = df["valeur_fonciere"]
 
-# =====================================
-# Variables explicatives
-# =====================================
+# ==========================
+# Features
+# ==========================
 
 X = df[
     [
@@ -48,9 +51,9 @@ X = df[
     ]
 ]
 
-# =====================================
-# Encodage du code postal
-# =====================================
+# ==========================
+# Encodage
+# ==========================
 
 categorical_features = [
     "code_postal"
@@ -60,16 +63,18 @@ preprocessor = ColumnTransformer(
     transformers=[
         (
             "cat",
-            OneHotEncoder(handle_unknown="ignore"),
+            OneHotEncoder(
+                handle_unknown="ignore"
+            ),
             categorical_features
         )
     ],
     remainder="passthrough"
 )
 
-# =====================================
-# Train / Test
-# =====================================
+# ==========================
+# Split
+# ==========================
 
 X_train, X_test, y_train, y_test = train_test_split(
     X,
@@ -81,9 +86,9 @@ X_train, X_test, y_train, y_test = train_test_split(
 print("Train :", X_train.shape)
 print("Test :", X_test.shape)
 
-# =====================================
-# Modèles à comparer
-# =====================================
+# ==========================
+# Modèles
+# ==========================
 
 models = {
     "Linear Regression":
@@ -99,14 +104,26 @@ models = {
             n_estimators=100,
             random_state=42,
             n_jobs=-1
+        ),
+
+    "XGBoost":
+        XGBRegressor(
+            n_estimators=100,
+            random_state=42
+        ),
+
+    "LightGBM":
+        LGBMRegressor(
+            n_estimators=100,
+            random_state=42
         )
 }
 
 results = []
 
-# =====================================
+# ==========================
 # Benchmark
-# =====================================
+# ==========================
 
 for name, model in models.items():
 
@@ -158,9 +175,9 @@ for name, model in models.items():
         round(r2, 4)
     ])
 
-# =====================================
+# ==========================
 # Résultats
-# =====================================
+# ==========================
 
 results_df = pd.DataFrame(
     results,
@@ -172,7 +189,7 @@ results_df = pd.DataFrame(
     ]
 )
 
-print("\n===== BENCHMARK FINAL LIMOGES =====")
+print("\n===== BENCHMARK FINAL =====")
 print(results_df)
 
 results_df.to_csv(
