@@ -1391,3 +1391,13 @@ Les performances obtenues sur les jeux d'entraînement et de test sont très pro
 L'écart observé reste inférieur à 1 %.
 
 Ces résultats montrent que les modèles généralisent correctement et ne présentent pas de surapprentissage significatif.
+
+Important :
+
+Le prix au m² a été utilisé uniquement comme indicateur d'analyse.
+
+Les modèles de Machine Learning ont été entraînés pour prédire la variable :
+
+valeur_fonciere
+
+c'est-à-dire le prix réel de vente du bien immobilier.
