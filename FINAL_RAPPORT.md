@@ -1374,3 +1374,20 @@ Plusieurs axes d'amélioration sont possibles :
 - mise en place d'un système de réentraînement automatique du modèle.
 
 Ces améliorations permettront de renforcer la précision et la robustesse du système de prédiction.
+
+# Vérification du surapprentissage
+
+reports/figures/train_vs_test.png
+
+## Interprétation
+
+Les performances obtenues sur les jeux d'entraînement et de test sont très proches.
+
+| Modèle | R² Train | R² Test |
+|---------|---------:|---------:|
+| Decision Tree | 99.11 % | 98.31 % |
+| XGBoost | 98.99 % | 98.36 % |
+
+L'écart observé reste inférieur à 1 %.
+
+Ces résultats montrent que les modèles généralisent correctement et ne présentent pas de surapprentissage significatif.
